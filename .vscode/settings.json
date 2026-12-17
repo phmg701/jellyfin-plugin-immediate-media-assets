@@ -1,0 +1,26 @@
+{
+  // Keep the integrated terminal on the same project-local SDK as
+  // scripts/toolchain/dotnet.ps1. Launch VS Code through scripts/toolchain/code.ps1 so tooling
+  // that starts outside the terminal also inherits DOTNET_ROOT.
+  "terminal.integrated.env.windows": {
+    "DOTNET_ROOT": "${workspaceFolder}/.dotnet",
+    "NUGET_PACKAGES": "${workspaceFolder}/.packages",
+    "PATH": "${workspaceFolder}/.dotnet;${env:PATH}",
+    "DOTNET_NOLOGO": "1",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1"
+  },
+  "terminal.integrated.env.linux": {
+    "DOTNET_ROOT": "${workspaceFolder}/.dotnet",
+    "NUGET_PACKAGES": "${workspaceFolder}/.packages",
+    "PATH": "${workspaceFolder}/.dotnet:${env:PATH}",
+    "DOTNET_NOLOGO": "1",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1"
+  },
+  "terminal.integrated.env.osx": {
+    "DOTNET_ROOT": "${workspaceFolder}/.dotnet",
+    "NUGET_PACKAGES": "${workspaceFolder}/.packages",
+    "PATH": "${workspaceFolder}/.dotnet:${env:PATH}",
+    "DOTNET_NOLOGO": "1",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1"
+  }
+}

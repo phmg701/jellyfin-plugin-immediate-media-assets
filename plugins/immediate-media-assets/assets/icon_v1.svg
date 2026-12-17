@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Chapter images and trickplay icon</title>
+
+  
+  <g id="layer-background">
+    <rect x="0" y="0" width="512" height="512" rx="64" ry="64" fill="#060D1A" />
+  </g>
+
+  
+  <g id="layer-frame">
+    <rect x="76" y="142" width="360" height="228" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="layer-timeline">
+    
+    <line x1="76" y1="322" x2="262" y2="322" stroke="#FFFFFF" stroke-width="12" stroke-linecap="butt" />
+    
+    <line x1="274" y1="322" x2="326" y2="322" stroke="#FFFFFF" stroke-width="12" stroke-linecap="butt" />
+    
+    <line x1="406" y1="322" x2="436" y2="322" stroke="#FFFFFF" stroke-width="12" stroke-linecap="butt" />
+
+    
+    <line x1="120" y1="306" x2="120" y2="338" stroke="#FFFFFF" stroke-width="10" stroke-linecap="square" />
+    <line x1="196" y1="306" x2="196" y2="338" stroke="#FFFFFF" stroke-width="10" stroke-linecap="square" />
+    <line x1="300" y1="306" x2="300" y2="338" stroke="#FFFFFF" stroke-width="10" stroke-linecap="square" />
+  </g>
+
+  
+  <g id="layer-chapter-preview">
+    <path d="M 150 226
+             Q 150 220 156 220
+             L 236 220
+             Q 242 220 242 226
+             L 242 284
+             Q 242 290 236 290
+             L 206 290
+             L 196 300
+             L 186 290
+             L 156 290
+             Q 150 290 150 284
+             Z" fill="#060D1A" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="layer-trickplay">
+    <polygon points="338,298 374,322 338,346" fill="#00A4DC" stroke="#00A4DC" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="368,298 404,322 368,346" fill="#00A4DC" stroke="#00A4DC" stroke-width="4" stroke-linejoin="round" />
+  </g>
+</svg>

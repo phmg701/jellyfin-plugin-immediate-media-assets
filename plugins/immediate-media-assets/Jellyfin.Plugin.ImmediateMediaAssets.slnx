@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Jellyfin.Plugin.ImmediateMediaAssets/Jellyfin.Plugin.ImmediateMediaAssets.csproj" />
+  <Project Path="tests/Jellyfin.Plugin.ImmediateMediaAssets.Tests/Jellyfin.Plugin.ImmediateMediaAssets.Tests.csproj" />
+</Solution>

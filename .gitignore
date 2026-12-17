@@ -1,0 +1,112 @@
+# Build results
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+[Pp]ublish/
+artifacts/
+*.dll
+*.exe
+*.pdb
+*.mdb
+*.cache
+*.nupkg
+*.snupkg
+*.zip
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.rsuser
+*.DotSettings.user
+*.vspscc
+*.vssscc
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+*.code-workspace
+
+# JetBrains Rider / IntelliJ
+.idea/
+*.sln.iml
+_ReSharper*/
+*.[Rr]e[Ss]harper
+
+# NuGet
+*.nuget.props
+*.nuget.targets
+packages/
+.nuget/
+project.lock.json
+project.fragment.lock.json
+
+# MSBuild / dotnet
+msbuild.log
+msbuild.err
+msbuild.wrn
+*.binlog
+*.tlog
+*.metaproj
+*.metaproj.tmp
+.vstest/
+TestResults/
+coverage/
+coverage*.json
+coverage*.xml
+coverage*.info
+*.coverage
+*.coveragexml
+[Dd]ocumentation/*.xml
+
+# Generated sources
+*.generated.cs
+*.g.cs
+*.AssemblyInfo.cs
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+*.pfx
+*.snk
+secrets.json
+appsettings.Local.json
+appsettings.Development.json
+launchSettings.json
+
+# Third-party source checkouts
+/source/
+
+# Disposable Jellyfin test environments (one per plugin; see
+# plugins/immediate-media-assets/docs/testing/test-environment.md)
+testenv/
+
+# Project-local toolchain (see scripts/toolchain/install-dotnet.ps1)
+/.dotnet/
+/.packages/
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Logs / temp
+*.tmp
+*.temp
+*.bak
+*.swp
+*.log
