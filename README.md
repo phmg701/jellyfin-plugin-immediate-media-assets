@@ -24,11 +24,26 @@ Primary images use Jellyfin's configured image providers (for example
 **Embedded Image Extractor** and **Screen Grabber**). Server → Playback →
 Trickplay controls preview size and timing.
 
-## Settings
+## Logging and troubleshooting
 
-One optional setting: **Log per-item decisions** (off by default). For Debug
-lines, also allow `Jellyfin.Plugin.ImmediateMediaAssets` at `Debug` in the
-server's `logging.json`.
+There are no plugin settings. Per-item Debug lines follow Jellyfin's normal
+logging config: set `MinimumLevel.Default` to `Debug` globally, or override just
+the plugin namespace in `logging.json`:
+
+```json
+{
+  "Serilog": {
+    "MinimumLevel": {
+      "Override": {
+        "Jellyfin.Plugin.ImmediateMediaAssets": "Debug"
+      }
+    }
+  }
+}
+```
+
+See [troubleshooting](plugins/immediate-media-assets/docs/troubleshooting.md) for
+common causes when a poster, chapter image or trickplay preview is missing.
 
 ## Install
 

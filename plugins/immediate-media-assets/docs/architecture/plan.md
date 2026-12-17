@@ -4,8 +4,8 @@ Last updated: 2026-12-17. Version 0.1.0.0 — first public release.
 
 - [x] One hosted coordinator: chapters, trickplay, missing primary image and
       parent-folder poster propagation.
-- [x] Library options are the only asset gate; one optional verbose-logging
-      toggle.
+- [x] Library options are the only asset gate; no plugin settings. Diagnostics
+      use Jellyfin's normal Serilog levels.
 - [x] Unit tests and disposable-server checks for movies, TV, music videos,
       home videos/folders, mixed and audio-only libraries.
 - [ ] Publish 0.1.0.0 cleanly after the private archive is separated.

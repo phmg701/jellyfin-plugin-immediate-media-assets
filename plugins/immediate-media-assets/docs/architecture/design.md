@@ -10,8 +10,8 @@ Jellyfin 12.4 instance.
   when opened.
 - Never block or slow a library scan.
 - Reuse Jellyfin's managers; never call FFmpeg directly.
-- One optional setting for per-item debug logging; no status endpoint,
-  readiness state or backfill task.
+- No plugin settings, status endpoint, readiness state or backfill task.
+  Diagnostics use Jellyfin's normal Serilog levels (`Debug` lines).
 - Never enable, change or default a library option.
 
 ## Non-goals
@@ -24,7 +24,7 @@ safety net.
 
 | Component | Responsibility |
 | --- | --- |
-| `Plugin` | Identity and one settings page (`Guid` unchanged). |
+| `Plugin` | Identity only (`Guid` unchanged), no settings page. |
 | `PluginServiceRegistrator` | Registers one hosted service. |
 | `AssetCoordinator` | Events, dedupe, one worker, short retry, manager calls. |
 | `AssetPolicyResolver` | Maps library options to artwork/chapters/trickplay. |

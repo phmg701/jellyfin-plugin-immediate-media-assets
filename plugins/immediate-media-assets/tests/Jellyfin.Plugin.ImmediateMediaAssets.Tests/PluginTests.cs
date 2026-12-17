@@ -1,5 +1,4 @@
 using System;
-using Jellyfin.Plugin.ImmediateMediaAssets.Configuration;
 using MediaBrowser.Common.Configuration;
 using MediaBrowser.Model.Serialization;
 using Moq;
@@ -17,6 +16,5 @@ public sealed class PluginTests
 
         Assert.Equal("Immediate Media Assets", plugin.Name);
         Assert.Equal(Guid.Parse("352431ee-a4a4-47c5-a608-783d1254a5ca"), plugin.Id);
-        Assert.False(new PluginConfiguration().EnableVerboseLogging);
     }
 }

@@ -4,7 +4,6 @@ using System.IO;
 using System.Threading;
 using System.Threading.Channels;
 using System.Threading.Tasks;
-using Jellyfin.Plugin.ImmediateMediaAssets.Configuration;
 using MediaBrowser.Controller.Chapters;
 using MediaBrowser.Controller.Configuration;
 using MediaBrowser.Controller.Entities;
@@ -40,7 +39,6 @@ internal sealed class AssetCoordinator : IHostedService, IDisposable
     private readonly IProviderManager _providerManager;
     private readonly IServerConfigurationManager _serverConfiguration;
     private readonly IFileSystem _fileSystem;
-    private readonly Func<PluginConfiguration> _configurationProvider;
     private readonly ILogger<AssetCoordinator> _logger;
     private readonly ConcurrentDictionary<Guid, byte> _queued = new();
     private readonly ConcurrentDictionary<Guid, byte> _artworkAttempted = new();
@@ -61,7 +59,6 @@ internal sealed class AssetCoordinator : IHostedService, IDisposable
     /// <param name="providerManager">The provider manager.</param>
     /// <param name="serverConfiguration">The server configuration.</param>
     /// <param name="fileSystem">The file system.</param>
-    /// <param name="configurationProvider">Provides the current plugin configuration.</param>
     /// <param name="logger">The logger.</param>
     public AssetCoordinator(
         ILibraryManager libraryManager,
@@ -70,7 +67,6 @@ internal sealed class AssetCoordinator : IHostedService, IDisposable
         IProviderManager providerManager,
         IServerConfigurationManager serverConfiguration,
         IFileSystem fileSystem,
-        Func<PluginConfiguration> configurationProvider,
         ILogger<AssetCoordinator> logger)
     {
         _libraryManager = libraryManager;
@@ -79,11 +75,8 @@ internal sealed class AssetCoordinator : IHostedService, IDisposable
         _providerManager = providerManager;
         _serverConfiguration = serverConfiguration;
         _fileSystem = fileSystem;
-        _configurationProvider = configurationProvider;
         _logger = logger;
     }
-
-    private bool Verbose => _configurationProvider().EnableVerboseLogging;
 
     /// <inheritdoc />
     public Task StartAsync(CancellationToken cancellationToken)
@@ -136,10 +129,7 @@ internal sealed class AssetCoordinator : IHostedService, IDisposable
             if (e.Item is Video video && _queued.TryAdd(video.Id, 0))
             {
                 _queue.Writer.TryWrite(new WorkItem(video.Id, 0));
-                if (Verbose)
-                {
-                    _logger.LogDebug("Queued {ItemName} ({ItemId}) for immediate assets.", video.Name, video.Id);
-                }
+                _logger.LogDebug("Queued {ItemName} ({ItemId}) for immediate assets.", video.Name, video.Id);
             }
         }
         catch (Exception ex)
@@ -204,14 +194,11 @@ internal sealed class AssetCoordinator : IHostedService, IDisposable
         }
 
         var kinds = AssetPolicyResolver.Resolve(libraryOptions, video);
-        if (Verbose)
-        {
-            _logger.LogDebug(
-                "Preparing {ItemName} ({ItemId}): {Kinds}.",
-                video.Name,
-                video.Id,
-                kinds);
-        }
+        _logger.LogDebug(
+            "Preparing {ItemName} ({ItemId}): {Kinds}.",
+            video.Name,
+            video.Id,
+            kinds);
 
         var retry = false;
 
@@ -238,18 +225,12 @@ internal sealed class AssetCoordinator : IHostedService, IDisposable
         var chapters = _chapterManager.GetChapters(video.Id);
         if (chapters.Count == 0)
         {
-            if (Verbose)
-            {
-                _logger.LogDebug("No chapters yet for {ItemName} ({ItemId}); retrying.", video.Name, video.Id);
-            }
+            _logger.LogDebug("No chapters yet for {ItemName} ({ItemId}); retrying.", video.Name, video.Id);
 
             return true;
         }
 
-        if (Verbose)
-        {
-            _logger.LogDebug("Found {Count} chapter(s) for {ItemName} ({ItemId}).", chapters.Count, video.Name, video.Id);
-        }
+        _logger.LogDebug("Found {Count} chapter(s) for {ItemName} ({ItemId}).", chapters.Count, video.Name, video.Id);
 
         var success = await _chapterManager
             .RefreshChapterImages(
@@ -268,9 +249,9 @@ internal sealed class AssetCoordinator : IHostedService, IDisposable
                 video.Name,
                 video.Id);
         }
-        else if (Verbose)
+        else
         {
-            _logger.LogDebug("Chapter images ready for {ItemName} ({ItemId}).", video.Name, video.Id);
+        _logger.LogDebug("Chapter images ready for {ItemName} ({ItemId}).", video.Name, video.Id);
         }
 
         return false;
@@ -283,20 +264,14 @@ internal sealed class AssetCoordinator : IHostedService, IDisposable
     {
         if (!video.RunTimeTicks.HasValue || video.GetMediaStreams().Count == 0)
         {
-            if (Verbose)
-            {
-                _logger.LogDebug("Probe not ready for {ItemName} ({ItemId}); retrying trickplay.", video.Name, video.Id);
-            }
+            _logger.LogDebug("Probe not ready for {ItemName} ({ItemId}); retrying trickplay.", video.Name, video.Id);
 
             return true;
         }
 
         if ((await _trickplayManager.GetTrickplayResolutions(video.Id).ConfigureAwait(false)).Count > 0)
         {
-            if (Verbose)
-            {
-                _logger.LogDebug("Trickplay already exists for {ItemName} ({ItemId}).", video.Name, video.Id);
-            }
+            _logger.LogDebug("Trickplay already exists for {ItemName} ({ItemId}).", video.Name, video.Id);
 
             return false;
         }
@@ -311,10 +286,7 @@ internal sealed class AssetCoordinator : IHostedService, IDisposable
             }
         }
 
-        if (Verbose)
-        {
-            _logger.LogDebug("Requesting trickplay for {ItemName} ({ItemId}).", video.Name, video.Id);
-        }
+        _logger.LogDebug("Requesting trickplay for {ItemName} ({ItemId}).", video.Name, video.Id);
 
         await _trickplayManager
             .RefreshTrickplayDataAsync(video, false, libraryOptions, cancellationToken)
@@ -332,26 +304,20 @@ internal sealed class AssetCoordinator : IHostedService, IDisposable
         if (ParentFolderArtwork.HasPrimaryImage(video))
         {
             await ApplyPosterToParentFolderAsync(video, cancellationToken).ConfigureAwait(false);
-            if (Verbose)
-            {
-                _logger.LogDebug(
-                    "Primary image not needed for {ItemName} ({ItemId}).",
-                    video.Name,
-                    video.Id);
-            }
+            _logger.LogDebug(
+                "Primary image not needed for {ItemName} ({ItemId}).",
+                video.Name,
+                video.Id);
 
             return false;
         }
 
         if (!video.DefaultVideoStreamIndex.HasValue)
         {
-            if (Verbose)
-            {
-                _logger.LogDebug(
-                    "Probe not ready for {ItemName} ({ItemId}); retrying primary image.",
-                    video.Name,
-                    video.Id);
-            }
+            _logger.LogDebug(
+                "Probe not ready for {ItemName} ({ItemId}); retrying primary image.",
+                video.Name,
+                video.Id);
 
             return true;
         }
@@ -361,13 +327,10 @@ internal sealed class AssetCoordinator : IHostedService, IDisposable
             return false;
         }
 
-        if (Verbose)
-        {
-            _logger.LogDebug(
-                "Requesting a primary image for {ItemName} ({ItemId}).",
-                video.Name,
-                video.Id);
-        }
+        _logger.LogDebug(
+            "Requesting a primary image for {ItemName} ({ItemId}).",
+            video.Name,
+            video.Id);
 
         using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         timeoutCts.CancelAfter(_artworkTimeout);
@@ -401,10 +364,7 @@ internal sealed class AssetCoordinator : IHostedService, IDisposable
         var refreshed = _libraryManager.GetItemById(video.Id) as Video;
         if (refreshed is not null && ParentFolderArtwork.HasPrimaryImage(refreshed))
         {
-            if (Verbose)
-            {
-                _logger.LogDebug("Primary image ready for {ItemName} ({ItemId}).", video.Name, video.Id);
-            }
+            _logger.LogDebug("Primary image ready for {ItemName} ({ItemId}).", video.Name, video.Id);
 
             await ApplyPosterToParentFolderAsync(refreshed, cancellationToken).ConfigureAwait(false);
         }
@@ -438,13 +398,10 @@ internal sealed class AssetCoordinator : IHostedService, IDisposable
             .UpdateItemAsync(folder, folder.GetParent(), ItemUpdateType.ImageUpdate, cancellationToken)
             .ConfigureAwait(false);
 
-        if (Verbose)
-        {
-            _logger.LogDebug(
-                "Primary image copied to folder {FolderName} ({FolderId}).",
-                folder.Name,
-                folder.Id);
-        }
+        _logger.LogDebug(
+            "Primary image copied to folder {FolderName} ({FolderId}).",
+            folder.Name,
+            folder.Id);
     }
 
     private sealed record WorkItem(Guid ItemId, int Attempt);

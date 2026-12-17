@@ -14,8 +14,8 @@ Non-negotiable constraints for the minimal plugin. Keep it lean.
    times with a short delay, then let later events/tasks cover it.
 5. **Cancellation.** `StopAsync` unsubscribes, completes the queue, cancels and
    awaits the worker.
-6. **One worker, one setting.** `EnableVerboseLogging` is the only plugin
-   option. Do not add asset toggles, pages or endpoints.
+6. **One worker, no settings.** No plugin options, pages or endpoints; Debug
+   logging is governed by Jellyfin's `logging.json`.
 7. **Reuse core managers.** No direct FFmpeg, metadata scraping, transcoding or
    filesystem watcher.
 8. **Artwork is missing-image only.** Use image-only `RefreshSingleItem`

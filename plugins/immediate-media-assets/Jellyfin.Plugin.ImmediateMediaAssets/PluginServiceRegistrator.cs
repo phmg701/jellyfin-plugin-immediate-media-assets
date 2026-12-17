@@ -1,5 +1,3 @@
-using System;
-using Jellyfin.Plugin.ImmediateMediaAssets.Configuration;
 using Jellyfin.Plugin.ImmediateMediaAssets.Services;
 using MediaBrowser.Controller;
 using MediaBrowser.Controller.Plugins;
@@ -14,9 +12,5 @@ public sealed class PluginServiceRegistrator : IPluginServiceRegistrator
 {
     /// <inheritdoc />
     public void RegisterServices(IServiceCollection serviceCollection, IServerApplicationHost applicationHost)
-    {
-        serviceCollection.AddSingleton<Func<PluginConfiguration>>(
-            _ => static () => Plugin.Instance?.Configuration ?? new PluginConfiguration());
-        serviceCollection.AddHostedService<AssetCoordinator>();
-    }
+        => serviceCollection.AddHostedService<AssetCoordinator>();
 }

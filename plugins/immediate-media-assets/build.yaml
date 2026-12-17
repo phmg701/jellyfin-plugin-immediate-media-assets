@@ -11,8 +11,8 @@ description: >
   instead of waiting for the nightly tasks. New items are recognizable at a
   glance in library browsing and complete when opened; folder-based libraries
   get the same poster on the parent folder tile. The library's own image,
-  chapter and trickplay options are the only gates; the plugin has one optional
-  setting for per-item debug logging.
+  chapter and trickplay options are the only gates; the plugin has no settings.
+  Diagnostics use Jellyfin's normal logging levels.
 
   It does not enable, change or default any library option. It never replaces an
   existing primary image or touches locked items. Enable real-time monitoring
@@ -25,6 +25,6 @@ artifacts:
 changelog: >
   0.1.0: first public release. New videos get a missing primary image, chapter
   images and trickplay shortly after discovery; folder-based libraries also get
-  the same poster on the parent folder tile. One optional setting logs per-item
-  decisions. Existing images and locked items are never touched; library options
-  are the only enable gate.
+  the same poster on the parent folder tile. No plugin settings; Debug logs are
+  controlled by Jellyfin's logging.json. Existing images and locked items are
+  never touched; library options are the only enable gate.
