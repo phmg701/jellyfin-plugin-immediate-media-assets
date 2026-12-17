@@ -2,7 +2,7 @@
   {
     "guid": "352431ee-a4a4-47c5-a608-783d1254a5ca",
     "name": "Immediate Media Assets",
-    "description": "A minimal plugin that asks Jellyfin to generate a missing primary image, chapter images and trickplay previews shortly after a video is discovered, instead of waiting for the nightly tasks. New items are recognizable at a glance in library browsing and complete when opened; folder-based libraries get the same poster on the parent folder tile. The library's own image, chapter and trickplay options are the only gates; the plugin has one optional setting for per-item debug logging.\n\nIt does not enable, change or default any library option. It never replaces an existing primary image or touches locked items. Enable real-time monitoring on the library for immediate discovery. Jellyfin's scheduled tasks remain the safety net.",
+    "description": "A minimal plugin that asks Jellyfin to generate a missing primary image, chapter images and trickplay previews shortly after a video is discovered, instead of waiting for the nightly tasks. New items are recognizable at a glance in library browsing and complete when opened; folder-based libraries get the same poster on the parent folder tile. The library's own image, chapter and trickplay options are the only gates; the plugin has no settings. Diagnostics use Jellyfin's normal logging levels.\n\nIt does not enable, change or default any library option. It never replaces an existing primary image or touches locked items. Enable real-time monitoring on the library for immediate discovery. Jellyfin's scheduled tasks remain the safety net.",
     "overview": "Prepare primary art, chapter images and trickplay for new videos.",
     "owner": "phmg701",
     "imageUrl": "https://raw.githubusercontent.com/phmg701/jellyfin-plugin-immediate-media-assets/main/assets/icon.png",
@@ -10,11 +10,11 @@
     "versions": [
       {
         "version": "0.1.0.0",
-        "changelog": "0.1.0: first public release. New videos get a missing primary image, chapter images and trickplay shortly after discovery; folder-based libraries also get the same poster on the parent folder tile. One optional setting logs per-item decisions. Existing images and locked items are never touched; library options are the only enable gate.",
+        "changelog": "0.1.0: first public release. New videos get a missing primary image, chapter images and trickplay shortly after discovery; folder-based libraries also get the same poster on the parent folder tile. No plugin settings; Debug logs are controlled by Jellyfin's logging.json. Existing images and locked items are never touched; library options are the only enable gate.",
         "targetAbi": "12.4.0.0",
         "sourceUrl": "https://github.com/phmg701/jellyfin-plugin-immediate-media-assets/releases/download/v0.1.0.0/Jellyfin.Plugin.ImmediateMediaAssets_0.1.0.0.zip",
-        "checksum": "90c91e09fb8e7e8daa67a1f233563862",
-        "timestamp": "2026-12-17T12:19:43"
+        "checksum": "1ec4c4b1e3b67b1297e15e48f1174ef7",
+        "timestamp": "2026-12-17T16:49:28"
       }
     ]
   }
