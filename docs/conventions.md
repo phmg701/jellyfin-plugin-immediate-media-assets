@@ -56,3 +56,28 @@ Match the patterns used by `Jellyfin/jellyfin` and the official plugin template:
   localization; do not add a plugin-owned translation layer. See the
   "Localization" section of
   [`design.md`](../plugins/immediate-media-assets/docs/architecture/design.md).
+
+## ASD-STE100 for public text
+
+Write all user-facing text in ASD-STE100 (Simplified Technical English, Issue 7):
+the root `README.md`, the `manifest.json` `description`, `overview` and
+`changelog` fields, release notes, troubleshooting, and any prose submitted to
+`jellyfin/jellyfin.org`.
+
+Rules:
+
+- Use one idea in one sentence. Use the imperative for instructions and the
+  active voice for descriptions.
+- Keep procedural sentences to 20 words or less and descriptive sentences to
+  25 words or less. Use at most 6 sentences in one paragraph.
+- Do not use semicolons, contractions, or unapproved general words. Use the
+  approved dictionary and keep one meaning for one word.
+- Keep technical names, technical verbs, file names, code, commands, paths, and
+  quoted UI or core messages in their exact form.
+- Check the text before you publish a release or open a Jellyfin docs PR. Use
+  the [STE checker](https://github.com/0xpili/simplified-technical-english)
+  with the Issue 7 word list, or the manual checklist in its `SKILL.md`.
+  Require zero errors and zero warnings, apart from quoted technical names.
+
+Internal contributor documents (`AGENTS.md`, `conventions.md`, architecture,
+testing, operations) are exempt from this rule.

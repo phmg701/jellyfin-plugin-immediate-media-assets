@@ -12,7 +12,8 @@ plugins; the shipped one is **Immediate Media Assets** (Jellyfin 12.4, .NET 10).
   non-negotiable constraints (event handlers return immediately, library options
   are a hard ceiling, one asset pipeline, no metadata repair).
 - Follow [`conventions.md`](docs/conventions.md): official Jellyfin sources
-  first, coding style, logging. No official mechanism means record the gap in
+  first, coding style, logging, and ASD-STE100 Simplified Technical English for
+  all user-facing text. No official mechanism means record the gap in
   `design.md` and get approval before adding a custom one.
 - Progress: [`plan.md`](plugins/immediate-media-assets/docs/architecture/plan.md).
 
