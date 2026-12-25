@@ -1,6 +1,6 @@
 # Delivery plan
 
-Last updated: 2026-12-17. Version 0.1.0.0 — first public release.
+Last updated: 2026-12-25. Version 0.1.0.0 — first public release.
 
 - [x] One hosted coordinator: chapters, trickplay, missing primary image and
       parent-folder poster propagation.
@@ -8,7 +8,12 @@ Last updated: 2026-12-17. Version 0.1.0.0 — first public release.
       use Jellyfin's normal Serilog levels.
 - [x] Unit tests and disposable-server checks for movies, TV, music videos,
       home videos/folders, mixed and audio-only libraries.
-- [ ] Publish 0.1.0.0 cleanly after the private archive is separated.
+- [x] Publish 0.1.0.0 on a clean public repository with GPL-2.0.
+- [x] Verify the GA path from the public repository (add repository, catalog
+      install, restart, `verify` and `verify-library-types`).
+- [x] Apply ASD-STE100 Simplified Technical English to public text and record
+      the rule in contributor conventions.
+- [ ] Third-party listing PR (`jellyfin/jellyfin.org#2148`) under review.
 
 ## Decisions
 

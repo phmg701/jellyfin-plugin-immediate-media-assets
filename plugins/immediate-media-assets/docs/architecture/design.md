@@ -1,7 +1,7 @@
 # Design
 
-Status: **0.1.0 minimal plugin**, implemented and verified on a disposable
-Jellyfin 12.4 instance.
+Status: **0.1.0 minimal plugin**, released publicly as `v0.1.0.0` and verified
+on a disposable Jellyfin 12.4 instance.
 
 ## Goals
 
