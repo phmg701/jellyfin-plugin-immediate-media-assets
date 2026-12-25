@@ -1,34 +1,25 @@
 # Immediate Media Assets
 
-A tiny Jellyfin 12.4 plugin that makes new media ready as soon as it appears: a
-poster, chapter thumbnails and trickplay previews.
+A Jellyfin 12.4 plugin that prepares a poster, chapter images and trickplay previews for new videos.
 
-![Library browsing with generated posters](plugins/immediate-media-assets/docs/releases/screenshots/06-library-browse.jpg)
+![Library view with generated posters](plugins/immediate-media-assets/docs/releases/screenshots/06-library-browse.jpg)
 
-## What it does
+## Features
 
 - Fills a missing **primary image** (poster) for a new video.
-- In folder-based libraries, gives the parent **Folder** the same poster so the
-  tile in library browsing shows what is inside.
-- Generates **chapter images** and **trickplay previews** shortly after
-  discovery, instead of waiting for nightly tasks.
-- Never replaces existing images and never touches locked items.
+- In folder-based libraries, copies the poster to the parent **Folder**. The folder tile then shows the contents.
+- Starts **chapter images** and **trickplay previews** after discovery. The plugin does not wait for nightly tasks.
+- Does not replace an image that it finds. Does not change locked items.
 
 ## Requirements
 
-In the library settings, enable **chapter images** and/or **trickplay** and
-enable **real-time monitoring** for immediate discovery. The plugin never turns
-these options on or changes them; library options are the only enable gate.
+In the library settings, enable **chapter images** or **trickplay**, and enable **"real-time monitoring"** for immediate discovery. The plugin does not turn these options on and does not change them. Library options are the only enable gate.
 
-Primary images use Jellyfin's configured image providers (for example
-**Embedded Image Extractor** and **Screen Grabber**). Server → Playback →
-Trickplay controls preview size and timing.
+Primary images use the image providers that you configure in Jellyfin, for example **Embedded Image Extractor** and **Screen Grabber**. Server → Playback → Trickplay controls the preview interval and size.
 
-## Logging and troubleshooting
+## Diagnostics
 
-There are no plugin settings. Per-item Debug lines follow Jellyfin's normal
-logging config: set `MinimumLevel.Default` to `Debug` globally, or override just
-the plugin namespace in `logging.json`:
+The plugin has no settings. Its per-item `Debug` lines follow the Jellyfin Serilog configuration. Set `MinimumLevel.Default` to `Debug`, or add an override for the plugin namespace in `logging.json`:
 
 ```json
 {
@@ -42,33 +33,29 @@ the plugin namespace in `logging.json`:
 }
 ```
 
-See [troubleshooting](plugins/immediate-media-assets/docs/troubleshooting.md) for
-common causes when a poster, chapter image or trickplay preview is missing.
+Read the [diagnostic guide](plugins/immediate-media-assets/docs/troubleshooting.md) for the usual causes of a missing poster, chapter image or trickplay preview.
 
 ## Install
 
 1. Download the zip from the [latest release](https://github.com/phmg701/jellyfin-plugin-immediate-media-assets/releases/latest).
-2. Stop Jellyfin and unzip it into `<Jellyfin data>/plugins/`, keeping the versioned folder.
-3. Start Jellyfin and enable it in Dashboard → Plugins.
+2. Stop Jellyfin. Extract the zip into `<Jellyfin data>/plugins/`. Keep the versioned folder.
+3. Start Jellyfin. Enable the plugin in Dashboard → Plugins.
 
-A manually installed plugin shows "An error occurred while getting the plugin
-details from the repository" because it was not installed from a catalogue. It
-is harmless; adding this repository's `manifest.json` as a Jellyfin plugin
-repository removes the warning.
+A manual install shows a repository details error. This error has no effect on the plugin. Add this repository's `manifest.json` as a Jellyfin plugin repository to remove the error.
 
-Requires Jellyfin 12.4. The plugin Guid is unchanged, so upgrades keep working.
+The plugin requires Jellyfin 12.4. The plugin Guid stays the same across releases. Updates keep your install.
 
 ## Screenshots and docs
 
 [Release notes and screenshots](plugins/immediate-media-assets/docs/releases/0.1.0.md) ·
 [Design](plugins/immediate-media-assets/docs/architecture/design.md) ·
-[Testing](plugins/immediate-media-assets/docs/testing/test-environment.md) ·
-[Releasing](plugins/immediate-media-assets/docs/operations/release.md) ·
+[Test environment](plugins/immediate-media-assets/docs/testing/test-environment.md) ·
+[Release procedure](plugins/immediate-media-assets/docs/operations/release.md) ·
 [AGENTS.md](AGENTS.md).
 
 ## License
 
-GPL-2.0. See [`LICENSE`](LICENSE).
+GPL-2.0. Read [`LICENSE`](LICENSE).
 
 For developers:
 
